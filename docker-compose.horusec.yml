@@ -1,0 +1,17 @@
+services:
+  horusec-cli:
+    build:
+      context: .
+      dockerfile: Dockerfile.horusec
+    container_name: horusec-cli
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./src:/src
+      - ./src/.horusec:/src/.horusec
+    environment:
+      - HORUSEC_CLI_DISABLE_CLEAN=true
+      - HOST_PROJECT_PATH=${PWD}
+      - HORUSEC_MAX_CRITICAL_VULNERABILITY
+      - HORUSEC_MAX_HIGH_VULNERABILITY
+      - HORUSEC_MAX_MEDIUM_VULNERABILITY
+      - HORUSEC_MAX_LOW_VULNERABILITY
